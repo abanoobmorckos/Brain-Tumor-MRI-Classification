@@ -2,6 +2,8 @@
 
 A deep-learning project that classifies brain MRI scans into four classes: **glioma, meningioma, pituitary tumor and no tumor**. I trained and compared five models in a Kaggle notebook, then built a Streamlit app that loads the MobileNetV2 model and classifies an uploaded image.
 
+**Live demo:** [brain-tumor-mri-classification-eet9njtaenis2sl4pguuux.streamlit.app](https://brain-tumor-mri-classification-eet9njtaenis2sl4pguuux.streamlit.app/) (runs on Streamlit Community Cloud; the first load can take a minute while the app wakes up).
+
 > **Learning project only.** This app is for education and research. It is not a medical device and must not be used for diagnosis.
 
 ## Results
