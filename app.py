@@ -1,5 +1,5 @@
 import streamlit as st
-from predict import predict_image
+from predict import predict_probabilities
 from PIL import Image
 
 # =====================
@@ -87,7 +87,7 @@ with left:
 
     if uploaded_file:
         image = Image.open(uploaded_file)
-        st.image(image, caption="Uploaded MRI", use_column_width=True)
+        st.image(image, caption="Uploaded MRI", use_container_width=True)
 
     st.markdown("</div>", unsafe_allow_html=True)
 
@@ -102,8 +102,10 @@ with right:
     if uploaded_file:
         if st.button("🔍 Analyze MRI"):
             with st.spinner("Analyzing MRI image..."):
-                predicted_class, confidence = predict_image(uploaded_file)
+                probabilities = predict_probabilities(uploaded_file)
 
+            predicted_class = max(probabilities, key=probabilities.get)
+            confidence = probabilities[predicted_class] * 100
             st.markdown(
                 f"""
                 <div class="card result-good">
@@ -113,6 +115,9 @@ with right:
                 """,
                 unsafe_allow_html=True
             )
+            st.markdown("#### All classes")
+            for name, probability in sorted(probabilities.items(), key=lambda item: -item[1]):
+                st.progress(probability, text=f"{name}: {probability * 100:.1f}%")
     else:
         st.info("⬅️ Please upload an MRI image to start analysis.")
 
