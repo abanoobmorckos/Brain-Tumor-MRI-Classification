@@ -16,51 +16,71 @@ st.set_page_config(
 # =====================
 st.markdown("""
 <style>
-body {
-    background-color: #f5f7fb;
-}
-
 .main-title {
     text-align: center;
     font-size: 42px;
     font-weight: 800;
-    color: #1f3c88;
+}
+
+.title-text {
+    background: linear-gradient(90deg, #5eead4, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .subtitle {
     text-align: center;
     font-size: 18px;
-    color: #6c757d;
+    color: #94a3b8;
     margin-bottom: 30px;
 }
 
-.card {
-    background-color: white;
-    padding: 25px;
+.st-key-upload_panel, .st-key-result_panel {
+    background-color: #132b52;
+    border: 1px solid #1f3d6b !important;
     border-radius: 16px;
-    box-shadow: 0px 8px 25px rgba(0,0,0,0.08);
+    padding: 20px;
+}
+
+.card {
+    background-color: #0b1f3f;
+    margin-top: 12px;
+    padding: 22px 25px;
+    border-radius: 14px;
+    border: 1px solid #1f3d6b;
 }
 
 .result-good {
-    border-left: 6px solid #2ecc71;
+    border-left: 6px solid #14b8a6;
 }
 
-.card h2, .card h4 {
-    color: #1f2937;
+.card h2 {
+    color: #f8fafc;
+    margin: 0 0 6px 0;
 }
 
-.predict-btn {
-    background-color: #1f3c88;
-    color: white;
-    border-radius: 10px;
-    padding: 0.6em 1.2em;
-    font-size: 18px;
+.card h4 {
+    color: #5eead4;
+    margin: 0;
+}
+
+div[data-testid="stButton"] button {
+    background-color: #14b8a6;
+    color: #0b1f3f;
+    border: none;
+    font-weight: 700;
+}
+
+div[data-testid="stButton"] button:hover {
+    background-color: #0d9488;
+    color: #f8fafc;
 }
 
 footer {
     text-align: center;
-    font-size: 12px;
-    color: gray;
+    font-size: 13px;
+    color: #94a3b8;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -68,7 +88,7 @@ footer {
 # =====================
 # Header
 # =====================
-st.markdown("<div class='main-title'>🧠 Brain Tumor MRI Classification</div>", unsafe_allow_html=True)
+st.markdown("<div class='main-title'><span class='title-icon'>🧠</span> <span class='title-text'>Brain Tumor MRI Classification</span></div>", unsafe_allow_html=True)
 st.markdown(
     "<div class='subtitle'>Upload an MRI image and get tumor type prediction using AI</div>",
     unsafe_allow_html=True
@@ -82,7 +102,7 @@ left, right = st.columns([1.2, 1])
 # =====================
 # Upload Section
 # =====================
-with left.container(border=True):
+with left.container(border=True, key="upload_panel"):
     uploaded_file = st.file_uploader(
         "📤 Upload MRI Image",
         type=["jpg", "jpeg", "png"]
@@ -96,7 +116,7 @@ with left.container(border=True):
 # =====================
 # Prediction Section
 # =====================
-with right.container(border=True):
+with right.container(border=True, key="result_panel"):
 
     st.markdown("### 🧪 Prediction Result")
 
