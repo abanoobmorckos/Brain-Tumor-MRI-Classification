@@ -45,6 +45,10 @@ body {
     border-left: 6px solid #2ecc71;
 }
 
+.card h2, .card h4 {
+    color: #1f2937;
+}
+
 .predict-btn {
     background-color: #1f3c88;
     color: white;
@@ -78,8 +82,7 @@ left, right = st.columns([1.2, 1])
 # =====================
 # Upload Section
 # =====================
-with left:
-    st.markdown("<div class='card'>", unsafe_allow_html=True)
+with left.container(border=True):
     uploaded_file = st.file_uploader(
         "📤 Upload MRI Image",
         type=["jpg", "jpeg", "png"]
@@ -89,13 +92,11 @@ with left:
         image = Image.open(uploaded_file)
         st.image(image, caption="Uploaded MRI", use_container_width=True)
 
-    st.markdown("</div>", unsafe_allow_html=True)
 
 # =====================
 # Prediction Section
 # =====================
-with right:
-    st.markdown("<div class='card'>", unsafe_allow_html=True)
+with right.container(border=True):
 
     st.markdown("### 🧪 Prediction Result")
 
@@ -121,7 +122,6 @@ with right:
     else:
         st.info("⬅️ Please upload an MRI image to start analysis.")
 
-    st.markdown("</div>", unsafe_allow_html=True)
 
 # =====================
 # Footer
